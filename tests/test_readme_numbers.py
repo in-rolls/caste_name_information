@@ -335,7 +335,7 @@ def claims():
         ),
         (
             "06 with neighbours",
-            r"neighbours bring\s+that to \*\*(\d+)\*\*",
+            r"neighbors bring\s+that to \*\*(\d+)\*\*",
             _mah("surname_plus_neighbours"),
         ),
         # Not "the roll page": caste is on no roll. The 9 comes from matching
