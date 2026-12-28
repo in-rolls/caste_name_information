@@ -113,11 +113,9 @@ you can place the same way.
 | nothing at all | {base_j} | {base_c} |
 {rows}
 
-Read the surname column upward. Knowing someone's surname and their village
-leaves you wrong {m('jati', 'surname+village')} times in a hundred about which
-of {s['groups']['jati']} jatis they belong to. Keep the surname, throw away the
-village, and you are wrong {m('jati', 'surname')} times. **Adding the village
-cuts the mistakes you would otherwise make by about two-thirds.**
+These figures use the same accounts to make and score each guess.
+The surname-and-village table covers fewer accounts than the surname table,
+so the difference can also reflect the coverage of the two tables.
 
 The atrophy is steep and it is orderly: {m('jati', 'surname+village')} in a
 village, {m('jati', 'surname+zone')} across a zone,
@@ -141,7 +139,7 @@ village nearly halves the error again.
 
 Half of those hamlet cells hold a single household, and a cell of one is
 "predicted" perfectly by construction, so every figure here is leave-one-out:
-each household is guessed from a cell that excludes it. That moves the hamlet
+a household is scored only if another remains in its cell. That moves the hamlet
 from {hamlet_tola_plug:.1f} to {hamlet_tola:.1f}, about one mistake in a
 hundred, which is why the rung stands.
 

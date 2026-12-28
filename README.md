@@ -16,19 +16,20 @@ This repo measures that inference. It measures what a surname reveals about
 caste, whom it reveals least about, and what has to be added to a name before it
 reveals a lot.
 
-The operational question: pick an Indian adult at random, know only their last
-name, and how often are you wrong about their caste?
+Take a surname from the electoral rolls that we can match to the caste
+table. Guess the most common category for that name. How often are you wrong?
 
-**About 20 times in 100.** Knowing nothing at all, you would be wrong 25 times.
-The name is worth about five mistakes, and almost all of that comes from a
-handful of names hardly anybody carries.
+**19.2 times in 100, against 24.6 without the name.** The difference before
+rounding is 5.34. The match covers **58.1% of recorded surname occurrences**.
+These are mistakes implied by the household heads' caste mix, assuming it
+carries over to the rolls. The rolls themselves have no caste labels.
 
 Everything below is measured in that one unit: **of a hundred people, how many
 would you get wrong?**
 
 Error rates depend on two things besides the surname. The first is the number of
 categories: sorting people into Dalit, Adivasi or neither is easier than placing
-them among 141 Bihari jatis, and the same surname leaves 20 mistakes in the
+them among 141 Bihari jatis, and the same surname leaves 19.2 mistakes in the
 first case and 47 in the second. The second is what else the guesser knows: a
 surname with a village is a different predictor from a surname alone.
 
@@ -60,7 +61,7 @@ a name can be checked against a relative name or against an initial.
 
 ### Joining caste to frequency
 
-Every national number joins two sources on the surname.
+The opening comparison joins two sources on the surname.
 
 [**outkast**](https://github.com/appeler/outkast) supplies the caste side, from
 the 2011 Socio-Economic and Caste Census. For each surname it gives the share of
@@ -71,20 +72,20 @@ cells holding at least 100 records, which leaves **3,930 surnames**.
 from the 2017 electoral rolls: how many people carry each surname.
 
 The split is deliberate. SECC counts heads of household, who are mostly men, so
-it badly undercounts women's surnames: Devi appears 2.3M times in SECC and 45M
+it badly undercounts women's surnames: Devi appears 2.3M times in SECC and 46M
 times on the rolls, where it is the commonest surname in the country. So how
 common a name is comes from the rolls, and what it means comes from SECC.
 
 Filling a room with a hundred people means drawing surnames at their roll
-frequency and reading each one's caste mix off SECC. **That room is 19 Dalit, 6
-Adivasi, 75 neither.**
+frequency and reading each one's caste mix off SECC. **That room is 18 Dalit, 6
+Adivasi, 75 neither**, to the nearest person in each group.
 
-**Read every national number here against one limit.** Those 3,930 surnames are
-**59% of all the names people carry** on the rolls. The other 41% are the rarer
-names, cut by the 100-record floor, and rare names are the informative ones. So
-the room is built from the commoner half of Indian naming, which is the half
-that reveals least. Every figure below is a floor on what a surname gives away,
-not a ceiling.
+Of the 3,930 names, **3,765** match. Their 428.1 million occurrences out of
+736.9 million exclude people without a recorded surname from the denominator.
+We cannot tell how much the missing names would help. Suppose each unmatched
+name had the same mix as the matched group overall. The best guess would
+then stay the same for each of them, taking the gain across the table to
+0.581 × 5.34, or 3.10 mistakes per hundred. That is one possibility.
 
 ### The rest
 
@@ -100,37 +101,36 @@ Rights (analysis 09). That last one publishes the scraper and not the records,
 so analysis 09 needs a local fetch to reproduce.
 
 Because analyses 02 and 06 read from a local clone of `jati`, those two cannot
-be reproduced from a clean checkout. The other six can.
+be reproduced from a clean checkout. Analyses 01 and 03 also need the roll frequency table described below.
 
 ## 1. A surname discriminates well and decides badly
 
 Take one Dalit and one non-Dalit at random and rank the pair by what their
-surnames say about caste. **The Dalit ranks higher 80 times in 100.** A surname
+surnames say about caste. **The Dalit ranks higher 81 times in 100.** A surname
 carrying no information would give 50, and for Adivasi against everyone else the
 figure is 91. So a surname is far from silent about who is more likely to be
 Dalit.
 
 Now ask the same data to name a single category for each person. Guess "neither"
-for everyone in that room of a hundred and you are wrong **25** times. Let
-yourself hear the last name and you are wrong **20**.
+for everyone in that room of a hundred and you are wrong **24.6** times. Let
+yourself hear the last name and you are wrong **19.2**.
 
 Those two facts are both true and the gap between them is the point. Only about
-19 people in that room are Dalit, so a surname can raise someone's odds a great
-deal and still leave them below an even chance, at which point a rule that names
-the most likely category goes on answering "not Dalit". The name moves the odds;
-it rarely moves the decision.
+18 people in that room are Dalit, so a surname can raise someone's odds a great
+deal and still leave them below an even chance, while another category remains
+more likely. The name often moves the odds without changing the guess.
 
 This is why accuracy is the wrong measure to lead with. In a population that is
 70% one group, a rule naming that group is right 70 times in 100 whatever
-surnames reveal. The 25 and the 20 above are mostly a statement about how many
-Indians are not Dalit.
+surnames reveal. The 24.6 and 19.2 above depend heavily on how many
+people fall outside both schedules.
 
 The five mistakes the decision saves are not spread evenly either. A surname is
 **predictive** when few of its bearers fall outside its largest category, and it
 **changes the guess** only when that largest category differs from the
 population's. The commonest surnames are often the first without being the
-second. Yadav is the
-fifth commonest surname in India at 2.6% of the roll, and 99% of its bearers
+second. Yadav ranks
+fifth in the SECC extract at 2.6% of its records, and 99% of its bearers
 fall outside the schedules, so it leaves 1 mistake per 100. It nonetheless
 changes nothing, because "outside the schedules" is what one would have guessed
 without it.
@@ -138,22 +138,22 @@ without it.
 For **91% of people the surname does not change the guess at all**. The
 surnames that do change it are concentrated in the tail:
 
-| rank by frequency | names | share of India | how many change your answer |
+| rank in SECC | names | share of SECC records | how many save mistakes |
 |---|---|---|---|
 | 1–10 | 10 | **32%** | **none** |
 | 11–25 | 15 | 13% | 2 |
 | 26–50 | 25 | 10% | 8 |
 | 1001–3930 | 2,930 | 6% | 625 |
 
-The ten commonest surnames cover a third of the country, and none of them moves
-the guess off the base rate. The 2,930 surnames ranked 1001 and below cover 6%
-of people, and 625 of them do move it.
+The ten commonest surnames cover a third of the SECC records, and none
+moves the guess off the base rate. The 2,930 surnames ranked 1001 and below cover 6%
+of records, and 625 of them save mistakes.
 
 [![The commonest names in India tell you almost nothing](analyses/01_surname_to_category/out/fig/common_and_empty.png)](analyses/01_surname_to_category/note.md)
 
-A further **16% of people** carry a surname whose caste composition is more
-evenly divided than the population's. `ram` is 45% Dalit and 47% not. That is
-real information, and it does not change the decision: the best guess for
+Among matched roll occurrences, **15%** have a caste composition more
+evenly divided than the matched group overall. `ram` is 45% Dalit and 47%
+outside both schedules. That is real information, and it does not change the decision: the best guess for
 someone named Ram is still "neither", and it is wrong 53 times per 100, the same
 rate as guessing without the name. Such a surname warrants less confidence in an
 answer it does not alter.
@@ -170,19 +170,18 @@ else in others, and three of the analyses here found it failing in three
 different ways.
 
 **It can mark sex rather than family.** The commonest last name in India is
-**devi**, at 6.5% of the electoral roll. On the Bihar rolls **81% of women carry
+**devi**, at 6.2% of recorded surname occurrences. On the Bihar rolls **81% of women carry
 a name from this group against 10% of men**, and the family names in the same
 state read as 84 to 89% male, because those families' women are on the roll as
 Devi. A woman and her brother do not share a last name, and a name assigned by
-sex cannot track a lineage. The clear cases cover **10.5% of the country**, and
-adding Singh and Kumar takes it to 19%.
+sex cannot track a lineage. The clear cases cover **10.4% of recorded
+surname occurrences**, and adding Singh and Kumar takes it to 18.3%.
 
-Eighteen names cover a quarter of India, and **103** if you count only names a
-brother and sister share. That gap is not a correction toward a truer figure.
+Nineteen names cover a quarter of recorded occurrences, and **100** after
+dropping those thirteen tokens and counting a quarter of what remains.
 Indian naming is as concentrated as the first number says, and Devi really is
-what tens of millions of women are called on a roll. The two count different
-things, names and lineages, and the distance between them is the room the caste
-signal used to occupy.
+what tens of millions of women are called on a roll. The second count depends
+on which tokens we drop. It cannot establish which of the remaining names are inherited.
 
 [![Who carries a sex-marking last name](analyses/03_how_few_names/out/fig/sex_marked.png)](analyses/03_how_few_names/note.md)
 
@@ -230,13 +229,12 @@ separate the surname from the place. Bihar's land records identify both. A
 surname **and a village** leave **17 mistakes per 100** across 141 jatis; the
 surname alone leaves **47**.
 
-Both figures are leave-one-out: when a household is scored, its own record is
-excluded from the table used to score it. That matters here because half the
-name-and-village cells contain only one household. If its own record is left in,
-such a household is matched against itself, and the surname-and-village figure
-comes out at 16 instead of 17. The correction is small, but it applies almost
-entirely to the surname-and-village rung, which is the rung this comparison
-depends on.
+Both figures are leave-one-out. Each land account is scored using the other
+accounts in its cell. About half the name-and-village cells contain a single
+jati, but even the smallest has several accounts. Keeping each account in
+its own comparison gives 16 instead of 17. The published tables retain fewer
+accounts for surname and village together than for surname alone, so the
+difference also reflects who is covered.
 
 [![How caste information atrophies with distance](analyses/02_jati_by_geography/out/fig/atrophy.png)](analyses/02_jati_by_geography/note.md)
 
@@ -331,24 +329,14 @@ downward.
 
 ## 4. The failure is not spread evenly, and the direction is the worst one
 
-An average error rate conceals who bears it. If the uninformative names are not
-spread evenly, every name-based caste method has differential error in a knowable
-direction.
+An average error rate conceals who bears it. In the SECC household records,
+the most likely category for each name is wrong about **66 of every 100 Dalits**,
+43 of every 100 Adivasis and **4 of every 100 people outside the schedules**.
+These errors average 20.1 per hundred across the extract.
 
-They are not. Nationally, the guess is wrong about **66 of every 100 Dalits** and
-**4 of every 100 people outside the schedules**, a seventeen-fold gap. Those
-weight up to the 20 mistakes per hundred it makes across everybody, so this is
-one guess split by who it lands on rather than a second estimator.
-
-This is claim 1 seen from the other side. Because a surname rarely pushes anyone
-past an even chance of being Dalit, the rule almost never answers "Dalit", so it
-misses most Dalits and is right about nearly everyone else. The lopsidedness is
-not a separate finding. It is what naming the most likely category does to a
-minority when the cue is informative without being decisive.
-
-The name is not useless for Dalits. It takes them from wrong about all of them
-to wrong about 66 in a hundred, and it does more still for Adivasis, 100 down to
-43. But a large gain still leaves Dalits far and away the worst served.
+Weighting instead by matched roll frequencies as in section 1 gives 78, 53
+and 2 respectively, averaging 19.2. Either way the same group bears the
+largest error. Another decision rule could change the gap.
 
 [![Mistakes by the carrier's own caste](analyses/05_who_has_an_uninformative_name/out/fig/by_caste.png)](analyses/05_who_has_an_uninformative_name/note.md)
 
@@ -363,10 +351,10 @@ from 52.5 mistakes per 100 to 40.0.
 
 [![What the guess gets wrong, by the candidate's own category](analyses/08_karnataka_psc/out/fig/by_category.png)](analyses/08_karnataka_psc/note.md)
 
-**This is the result with consequences.** Use a name-based method to test whether
-Dalits get fewer callbacks, and two thirds of the real Dalits sit in your
-comparison group, on both sides of the gap you are trying to measure. The
-discrimination is unchanged; your estimate of it shrinks.
+**What this means for a callback study.** If the SECC error rates carried
+over, the rule would put two thirds of Dalits in the comparison group.
+Whether this shrinks a callback gap depends on how callbacks vary within
+each group between those classified correctly and those missed.
 
 The same question asked about sex has no such answer. Women's names cost **3.3
 more mistakes per hundred than men's in Bihar**, but 1.4 *fewer* in Rajasthan
@@ -421,16 +409,14 @@ Each owns its pipeline, data loading, figures, note and `out/`.
   [`analyses/03_how_few_names/titles.py`](analyses/03_how_few_names/titles.py)
   with a reason beside each token and reported at three levels so you can take
   the conservative half. Patronymics and OCR debris are further non-surnames it
-  does not quantify, so even 19%, the widest of the three levels, is a floor.
-- The scoring analyses assume a perfect guesser with one or two cues. That is a
-  floor on what is knowable, not a ceiling on what someone can work out about
-  you: a real person also has your first name, your father's or husband's name,
-  and your neighbourhood.
+  does not quantify. Some of the listed tokens can also be inherited.
+- Extra cues may help a guesser. The surname comparisons tell us how well
+  the most common category works within each table.
 
 ## What is and is not published
 
 The [quiz](app/) ships the caste composition of the **1,000 commonest
-surnames**, which is 93% of the names people carry. Until it existed this repo
+matched surnames** in its build. Until it existed this repo
 published no per-name table at all, on the reasoning that a ranked list of how
 much each name gives away is a screening tool. Shipping the thousand is a
 deliberate change to that position, not an oversight, and it is worth being
@@ -450,6 +436,11 @@ ways, `sing` against `singh`, asks about transliteration. Removing both costs
 one point of the score the data achieves.
 
 ## Run it
+
+For analyses 01 and 03, use the [instate frequency table](https://huggingface.co/gojiberries/instate/blob/0d93fe9718885ab21e50318e201d2fc379553973/instate_unique_ln_state_prop_v2.parquet)
+at `$GITHUB_DIR/instate/src/instate/data/instate_unique_ln_state_prop_v2.parquet`.
+The loaders prefer the packaged copy when available. These numbers use the
+file with SHA-256 `9effc36c458ffd95698005718f27ce14690504e57f16bdc7199ab9a9e20e363b`.
 
 ```
 uv venv .venv

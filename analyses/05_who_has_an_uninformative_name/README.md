@@ -1,14 +1,11 @@
 # 05 — Whose name tells you nothing
 
-The other analyses report an average. This asks *who*, because if the
-uninformative names are not spread evenly then every name-based caste method has
-differential error in a knowable direction.
+How often does the most common category for a surname miss each group?
 
-**Finding.** The guess is wrong about **66 of every 100 Dalits** and **4 of
-every 100 people outside the schedules**, a seventeen-fold gap that weights up
-to the 20 mistakes per hundred it makes overall. Any method inferring caste from
-an Indian surname misses most Scheduled Caste individuals while classifying
-nearly everyone else correctly.
+**Finding.** Counting SECC household heads, the rule misses 66 of every 100
+Dalits, 43 of every 100 Adivasis and 4 of every 100 outside the schedules.
+These errors average 20.1 mistakes per hundred in the extract. Both the
+decision rule and the population matter.
 
 Note what that does *not* say. The name is not useless for Dalits: it takes
 them from wrong about all of them to wrong about 66 in a hundred, and does more

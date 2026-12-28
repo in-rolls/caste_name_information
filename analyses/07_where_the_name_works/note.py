@@ -269,16 +269,14 @@ finds that in Kerala PSC lists 78% of last tokens are a single letter and only
 27% of people have a written surname. This figure therefore describes Keralans
 who have a surname, which is not most of them.
 
-**Any claim about people whose surnames were suppressed.** The floor removes
-rare names, and analysis 01 shows rare names are the informative ones. These
-figures are a floor on what surnames reveal, not a ceiling.
+**Any claim about people whose surnames were suppressed.** The composition
+of missing cells is unknown. The results describe the retained records.
 
-## Why there is no leave-one-out column
+## What the scores measure
 
-Every cell here holds at least 100 records, so removing one person cannot flip
-which category a surname points to. Leave-one-out returns the plug-in number
-exactly, in every state. Elsewhere in this repo the two differ a great deal, and
-the reason they do not here is the disclosure floor.
+Each observation contributes to the category counts used to score it.
+Even a cell of 100 can have a tie for first place, so leaving out one
+observation could change the guess.
 
 ---
 

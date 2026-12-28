@@ -60,6 +60,8 @@ def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
 
     secc = cov.with_roll_frequency(build("secc"))
+    if secc["share_roll"].sum() <= 0:
+        raise SystemExit("No matched roll frequencies. See README.md, Run it.")
     census = build("census")
     base = base_rates(secc)
 

@@ -13,8 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# instate supplies electoral-roll surname frequencies. Analysis 01 runs without
-# it and reports the frequency-weighted figures as unavailable.
+# Recent instate packages store the roll table separately. See README.md.
 rolls = ["instate>=3.0.0"]
 dev = ["pytest", "black", "isort", "flake8", "jupyter", "nbformat", "nbconvert"]
 

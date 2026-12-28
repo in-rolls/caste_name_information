@@ -56,8 +56,13 @@ def add_metrics(names: pd.DataFrame, base: pd.Series) -> pd.DataFrame:
 
 
 def headline(named: pd.DataFrame, base: pd.Series) -> dict:
-    """The numbers the note leads with."""
-    prior = (base / base.sum()).to_numpy()
+    """SECC-weighted statistics, before the separate roll comparison."""
+    # The per-name table can carry roll-based gains and bits. This summary
+    # weights by SECC counts, so both measures need the SECC prior.
+    named = add_metrics(named, base)
+    prior = base[[f"n_{c}" for c in CATEGORIES]].to_numpy(float)
+    prior = prior / prior.sum()
+    unchanged = named["guess"] == LABELS[CATEGORIES[prior.argmax()]]
     w = named["share"].to_numpy()
     return {
         "names": len(named),
@@ -68,8 +73,8 @@ def headline(named: pd.DataFrame, base: pd.Series) -> dict:
         "err_per_person": float((named["err"] * w).sum()),
         "err_per_name": float(named["err"].mean()),
         "mutual_information_bits": float((named["bits"] * w).sum()),
-        "share_people_guess_unchanged": float(w[named["gain"].to_numpy() <= 0].sum()),
-        "names_guess_unchanged": int((named["gain"] <= 0).sum()),
+        "share_people_guess_unchanged": float(w[unchanged].sum()),
+        "names_guess_unchanged": int(unchanged.sum()),
     }
 
 

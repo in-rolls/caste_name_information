@@ -1,11 +1,7 @@
 """Whose name tells you nothing, and whether that group is random.
 
-The other analyses report a population average: a name saves about nine
-mistakes per hundred, and for most people it changes nothing. This asks who the
-"most people" are, because if the uninformative names are not evenly spread then
-every name-based caste method has differential error in a knowable direction --
-and that is the thing a downstream user of instate, outkast or a BISG-style
-method needs to know before using one.
+Compare group errors for the rule that names the most common category
+within each surname. The comparison depends on that rule and the sample.
 
 Two cuts, and both use data already in the repo:
 
