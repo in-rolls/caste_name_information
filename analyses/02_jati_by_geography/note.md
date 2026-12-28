@@ -26,10 +26,9 @@ you can place the same way.
 | surname + district | 37 | 21 |
 | surname alone | 47 | 26 |
 
-Read the surname column upward. Knowing someone's surname and their village
-leaves you wrong 16 times in a hundred about which of 141 jatis they belong to.
-Keep the surname, throw away the village, and you are wrong 47 times. **Adding
-the village cuts the mistakes you would otherwise make by about two-thirds.**
+These figures use the same accounts to make and score each guess.
+The surname-and-village table covers fewer accounts than the surname table,
+so the difference can also reflect the coverage of the two tables.
 
 The atrophy is steep and it is orderly: 16 in a village, 30 across a zone, 37
 across a district, 47 across the state.
@@ -50,7 +49,7 @@ error again.
 
 Half of those hamlet cells hold a single household, and a cell of one is
 "predicted" perfectly by construction, so every figure here is leave-one-out:
-each household is guessed from a cell that excludes it. That moves the hamlet
+a household is scored only if another remains in its cell. That moves the hamlet
 from 6.4 to 7.5, about one mistake in a hundred, which is why the rung stands.
 
 The hamlet is also doing work on its own. Knowing only which hamlet someone

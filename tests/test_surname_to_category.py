@@ -260,3 +260,17 @@ def test_the_surname_discriminates_far_better_than_it_decides(named):
     # And the decision rule still leaves most people where the base rate put them.
     summary = weighted_summary(table, "share")
     assert summary["share_guess_unchanged"] > 0.8
+
+
+def test_headline_uses_secc_weights_even_after_roll_scoring(named):
+    base = base_rates(named)
+    scored = add_metrics(named, pd.Series({"n_sc": 1, "n_st": 1, "n_other": 1}))
+    h = metrics.headline(scored, base.iloc[::-1])
+    expected = weighted_summary(named, "share")
+    assert h["base_rates"] == pytest.approx(expected["base_rates"])
+    assert h["mutual_information_bits"] == pytest.approx(
+        expected["uncertainty_removed_bits"]
+    )
+    assert h["share_people_guess_unchanged"] == pytest.approx(
+        expected["share_guess_unchanged"]
+    )

@@ -21,7 +21,7 @@ make app          # streamlit run app/streamlit_app.py
 
 ## What it draws from
 
-`data/names.csv` holds the 1,000 commonest surnames with how many Dalit and
+`data/names.csv` holds the 1,000 commonest matched surnames with how many Dalit and
 non-Dalit bearers each has. Two kinds are then dropped before play:
 
 **Religion-marked surnames.** They are near-perfect "not Dalit" tells, together

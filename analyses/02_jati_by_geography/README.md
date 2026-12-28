@@ -6,9 +6,9 @@ successively coarser geographies, for 141 jatis and for the reservation
 categories. The Muslim split uses the caste dictionary in
 [land](https://github.com/in-rolls/land).
 
-**Finding.** Surname plus village leaves you wrong 16 times in 100 about which
-of 141 jatis someone belongs to. Drop the village and it is 47. Neither the name
-nor the place is worth much alone; the pair is worth a great deal.
+**Finding.** In the fitted tables surname plus village leaves 16 mistakes
+per hundred across 141 jatis, surname alone 47. Leaving out each account
+when scoring it gives 17 and 47. The first table covers fewer accounts.
 
 Also scores the **hamlet**, one rung below anything naampata ships: across
 2.98M Scheduled Caste households, surname plus hamlet leaves you wrong 7 times in

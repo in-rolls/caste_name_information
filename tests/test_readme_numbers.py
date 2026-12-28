@@ -164,7 +164,7 @@ def claims():
     """
 
     return [
-        # Section 01 is roll-weighted throughout. The SECC-weighted blind rate
+        # The opening comparison uses matched roll weights. The SECC-weighted blind rate
         # is 29.6, and quoting the two on one page without saying which is
         # which is how the front page ended up self-contradictory.
         (
@@ -179,12 +179,12 @@ def claims():
         ),
         (
             "01 roll blind",
-            r"you are wrong \*\*(\d+)\*\*\stimes",
+            r"you are wrong \*\*(\d+\.\d)\*\*\stimes",
             lambda: _roll("err_blind")() * 100,
         ),
         (
             "01 roll with name",
-            r"hear the last name and you are wrong \*\*(\d+)\*\*",
+            r"hear the last name and you are wrong \*\*(\d+\.\d)\*\*",
             lambda: _roll("err_per_person")() * 100,
         ),
         (
@@ -193,11 +193,11 @@ def claims():
             lambda: _roll("share_guess_unchanged")() * 100,
         ),
         (
-            "01 share made worse",
-            r"A further \*\*(\d+)% of people\*\*",
+            "01 share more mixed",
+            r"Among matched roll occurrences, \*\*(\d+)%\*\*",
             lambda: _roll("share_whose_name_is_more_mixed_than_the_population")() * 100,
         ),
-        # The skew: the commonest names cover a third of India and none of
+        # The skew: the commonest names cover a third of SECC and none of
         # them changes the answer. Both halves are pinned, because the pairing
         # is the point and a stale half would break it silently.
         (
@@ -222,11 +222,19 @@ def claims():
         ),
         (
             "01 roll coverage",
-            r"are\s+\*\*(\d+)% of all the names people",
+            r"covers \*\*(\d+\.\d)% of recorded surname occurrences",
             _coverage("share_of_roll_covered"),
         ),
-        # The rung with median cell size 1, so the one where plug-in bias is
-        # worst and leave-one-out is not optional.
+        (
+            "01 matched names",
+            r"Of the 3,930 names, \*\*([\d,]+)\*\* match",
+            _coverage("names_matched"),
+        ),
+        (
+            "01 roll gain",
+            r"difference before\s+rounding is (\d+\.\d+)",
+            lambda: 100 * (_roll("err_blind")() - _roll("err_per_person")()),
+        ),
         (
             "02 surname+village",
             r"leave \*\*(\d+) mistakes per 100\*\*",
@@ -239,17 +247,17 @@ def claims():
         ),
         (
             "03 commonest name share",
-            r"at (\d+\.\d)% of the electoral roll",
+            r"at (\d+\.\d)% of recorded surname occurrences",
             lambda: _a03("levels", "as_written", "top_name_share")() * 100,
         ),
         (
             "03 sex-marking coverage",
-            r"cover \*\*(\d+(?:\.\d)?)% of the\s+country\*\*",
+            r"cover \*\*(\d+(?:\.\d)?)% of recorded\s+surname occurrences\*\*",
             lambda: _a03("levels", "minus_clear", "people_dropped_share")() * 100,
         ),
         (
             "03 names for a quarter",
-            r"and \*\*(\d+)\*\* if you count only names a\s+brother",
+            r"and \*\*(\d+)\*\* after\s+dropping those thirteen",
             _a03("levels", "minus_all", "names_for_25"),
         ),
         (
@@ -395,7 +403,7 @@ def test_readme_number_matches_its_output(label, pattern, expected) -> None:
 
 
 def test_the_readme_says_none_only_while_none_is_true() -> None:
-    """The pairing is the point: ten names, a third of India, no information.
+    """The pairing is the point: ten names, a third of SECC, no changed guesses.
 
     The word "none" carries a number, so it needs pinning like one. If any of
     the ten commonest surnames ever starts moving the guess off the base rate,

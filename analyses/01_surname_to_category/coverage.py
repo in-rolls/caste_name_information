@@ -1,8 +1,7 @@
 """How much of a real city's population the surname table can speak to at all.
 
-Uses instate's 2017 electoral-roll surname counts.  instate is not a hard
-dependency: if its table is not on disk this returns None and the build says so
-rather than failing.
+The roll comparison requires the instate frequency table on disk.
+The city coverage helper returns None when that table is absent.
 """
 
 from __future__ import annotations
@@ -95,7 +94,7 @@ def coverage(named: pd.DataFrame, city: str = "Delhi") -> dict | None:
 
 
 def national_frequency() -> pd.DataFrame | None:
-    """How common each surname is among actual adults.
+    """How common each surname is among the recorded surname occurrences.
 
     SECC counts heads of household, who are mostly men, so it badly undercounts
     women's surnames -- Devi is 2.3M there and Kumari 52k.  The 2017 electoral
@@ -117,8 +116,8 @@ def national_frequency() -> pd.DataFrame | None:
 def national_coverage(named: pd.DataFrame) -> dict | None:
     """What share of the names people actually carry the table can speak to.
 
-    The front page says a hundred people drawn at roll frequency are 19 Dalit,
-    6 Adivasi, 75 neither. `with_roll_frequency` renormalises its weights over
+    The front page says a hundred people drawn at roll frequency are 18 Dalit,
+    6 Adivasi, 75 neither. `with_roll_frequency` renormalizes its weights over
     matched names, so that room is built only from surnames the table covers.
     This is how large that restriction is, and it belongs beside the claim.
     """
@@ -141,7 +140,7 @@ def national_coverage(named: pd.DataFrame) -> dict | None:
 def with_roll_frequency(named: pd.DataFrame) -> pd.DataFrame:
     """Attach roll counts to the per-name table, and a roll-weighted share.
 
-    ``roll_share`` is the share of *all* roll surnames; ``share_roll`` renormalises
+    ``roll_share`` is the share of *all* roll surnames; ``share_roll`` renormalizes
     to the names SECC can speak to, so it is the weight to use when asking about a
     randomly drawn person whose name is in the table.
     """

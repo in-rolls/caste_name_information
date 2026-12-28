@@ -67,9 +67,8 @@ def census_population() -> pd.Series:
 def score(counts: np.ndarray) -> dict:
     """Blind and with-name error for one state, and the share of the gap closed.
 
-    The guess is each surname's argmax category. Leave-one-out is deliberately
-    absent: every cell here holds at least 100 records, so removing one person
-    cannot flip an argmax, and a LOO column would be identical to this one.
+    These are in-sample errors. The disclosure threshold does not rule out
+    ties or near ties for the largest category.
     """
     total = counts.sum()
     if total <= 0:

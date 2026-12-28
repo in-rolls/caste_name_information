@@ -123,10 +123,9 @@ if st.session_state.asked:
 | the surname data | {100 * target:.0f} |
 """)
     st.caption(
-        "The bottom row is not a different measurement from your score. It is "
-        "the same game played by something that knows every surname's caste "
-        "composition, over the 1,000 commonest surnames in India, which is "
-        "93% of the names people carry."
+        "The bottom row scores the same game using the estimated caste "
+        "composition of each surname. The quiz draws from a filtered set "
+        "of names present in both tables."
     )
 
 st.divider()

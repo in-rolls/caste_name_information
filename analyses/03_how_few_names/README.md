@@ -1,25 +1,19 @@
 # 03 — India's commonest last name tells you nothing
 
 Surname frequencies from [instate](https://github.com/appeler/instate)'s 2017
-electoral rolls (1.9M names over 700M people), plus first-name gender from
+electoral rolls (1.76M distinct names across 737M occurrences), plus first-name gender from
 [naampy](https://github.com/appeler/naampy).
 
-**Finding.** The commonest last name in India is `devi`, at 6.5% of the roll. It
-is a real last name — but it records the bearer's sex, not her family. On the
+**Finding.** The commonest last name in India is `devi`, at 6.2% of recorded surname occurrences.
+It is a real last name — but it records the bearer's sex, not her family. On the
 Bihar rolls **81% of women carry a name from this group against 10% of men**, and
 the family names in the same state read as 84–89% male because those families'
 women are on the roll as Devi. A woman and her brother do not share a last name.
 
-That is why these names carry no caste signal: a name assigned by sex cannot
-track a lineage. Thirteen of them cover 19% of the country.
-
-Counting them does not overstate how concentrated Indian naming is; it is that
-concentrated, and Devi is genuinely what tens of millions of women are called on
-a roll. What the count changes is what it is a count *of*. Eighteen names cover
-a quarter of India, and 103 if you count only names a brother and sister share,
-so the first figure describes names and the second describes lineages. The
-spread of a name like Devi across castes is not noise obscuring a caste signal.
-It is one of the ways the signal was removed.
+The thirteen listed tokens cover 18.3% of recorded surname occurrences.
+Nineteen names cover a quarter of occurrences, rising to 100 after removing
+the thirteen tokens. This measures sensitivity to the list. It cannot tell
+us which of the remaining names are inherited.
 
 Read [`note.md`](note.md). Run with `make a03`.
 
