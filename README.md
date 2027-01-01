@@ -477,11 +477,11 @@ MIT licensed.
 
 ## 🔗 Adjacent Repositories
 
+- [in-rolls/naampata](https://github.com/in-rolls/naampata) — Bihar surname and Scheduled Caste jati counts by geography
 - [in-rolls/caste_restaurant_names](https://github.com/in-rolls/caste_restaurant_names)
 - [in-rolls/secc](https://github.com/in-rolls/secc) — Socio-Economic Caste Census 2011
+- [in-rolls/mw_surnames](https://github.com/in-rolls/mw_surnames) — Sex ratio by last name
 - [in-rolls/upnaam](https://github.com/in-rolls/upnaam) — Resolve surnames in parsed Indian electoral rolls with explicit evidence and abstention
-- [in-rolls/anusuchi](https://github.com/in-rolls/anusuchi) — Statutory caste lists for India \(SC/ST/OBC\), stored as published and parsed into rows
-- [in-rolls/caste_marriage_matching](https://github.com/in-rolls/caste_marriage_matching) — Replication and analysis of caste preferences, shortlisting and marriage matching in India
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
