@@ -40,7 +40,7 @@ fmt:
 ci: lint test
 
 ci-docker:
-	docker run --rm -e DEBIAN_FRONTEND=noninteractive -e MPLCONFIGDIR=/tmp/matplotlib -e PIP_ROOT_USER_ACTION=ignore -v "$(PWD):/workspace" -w /workspace python:3.13-slim sh -c "apt-get update && apt-get install -y --no-install-recommends make && pip install -e '.[dev]' && make PY=python BLACK=black ISORT=isort FLAKE8=flake8 ci"
+	docker run --rm -e DEBIAN_FRONTEND=noninteractive -e MPLCONFIGDIR=/tmp/matplotlib -e PIP_ROOT_USER_ACTION=ignore -v "$(PWD):/workspace" -w /workspace python:3.14-slim sh -c "apt-get update && apt-get install -y --no-install-recommends make && pip install -e '.[dev]' && make PY=python BLACK=black ISORT=isort FLAKE8=flake8 ci"
 
 a03:
 	$(PY) $(A03)/pipeline.py
